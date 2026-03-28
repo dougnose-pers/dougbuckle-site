@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doug Buckle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --dark: #141414;
+            --dark-mid: #1a1a1a;
+            --gold: #c9a84c;
+            --gold-light: #d4b85a;
+            --white: #f0f0f0;
+            --grey: #888;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.15em;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--grey);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 3rem;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-label .material-icons {
+            font-size: 1rem;
+            color: var(--gold);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.05;
+            letter-spacing: 0.02em;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: var(--grey);
+            max-width: 550px;
+            line-height: 1.7;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 3rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 3rem;
+            color: var(--white);
+        }
+
+        .section-title span {
+            color: var(--gold);
+        }
+
+        /* Ventures */
+        .ventures-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .venture-card {
+            background: var(--dark);
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            border-radius: 4px;
+            padding: 2rem;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+
+        .venture-card:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .venture-card .material-icons {
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .venture-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .venture-card .role {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .venture-card p {
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--grey);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: var(--grey);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--grey);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero {
+                padding: 0 1.5rem;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Doug Buckle</div>
+        <ul class="nav-links">
+            <li><a href="#ventures">Ventures</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-label">
+            <span class="material-icons">bolt</span>
+            Melbourne, Australia
+        </div>
+        <h1>Product leader.<br>Founder.<br>Builder.</h1>
+        <p>I help companies design and ship products that matter — from med-tech devices to organisational culture platforms. Industrial design background, product leadership focus.</p>
+    </section>
+
+    <section id="ventures">
+        <h2 class="section-title">Current <span>Ventures</span></h2>
+        <div class="ventures-grid">
+            <div class="venture-card">
+                <span class="material-icons">medication</span>
+                <h3>Hark Medical</h3>
+                <div class="role">Contract CPO</div>
+                <p>Smart medication management for aged care. Leading product on SASHA — an intelligent device that transforms how residential facilities handle medicines.</p>
+            </div>
+            <div class="venture-card">
+                <span class="material-icons">groups</span>
+                <h3>ValueBull</h3>
+                <div class="role">Co-founder &amp; Owner</div>
+                <p>Values alignment platform for organisations with 20–500 staff. Helping companies build culture that actually works, measured and managed.</p>
+            </div>
+            <div class="venture-card">
+                <span class="material-icons">lightbulb</span>
+                <h3>Creator Global</h3>
+                <div class="role">Co-founder</div>
+                <p>Product innovation studio. Partnering with companies to bring new physical and digital products from concept to market.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>&copy; 2026 Doug Buckle. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="mailto:doug@dougbuckle.com">Email</a>
+            <a href="https://www.linkedin.com/in/dougbuckle/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+    </footer>
+
+</body>
+</html>
